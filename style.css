@@ -1,0 +1,221 @@
+:root {
+  --fg: #ccb9b9cb;
+  --bg-start: #D1C6F3;
+  --bg-end: #E9BCAC;
+  --card: rgba(82, 80, 102, 0.322);
+  --muted: rgba(58, 51, 80, 0.671);
+  --shadow: 0 10px 24px rgba(75, 80, 126, 0.644);
+}
+
+* { box-sizing: border-box; }
+
+/* جعل الفيديو يغطي الصفحة كلها */
+#bg-video {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: -1; /* تحت كل العناصر */
+}
+
+/* إذا حابة تضيفي تراكب الألوان الشفافة فوق الفيديو */
+body::before {
+    content: "";
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: linear-gradient(rgba(91, 83, 109, 0.459), rgba(151, 147, 204, 0.418));
+    z-index: 0; /* فوق الفيديو وتحت باقي المحتوى */
+}
+
+
+
+.site-header {
+  text-align: left;
+  padding: 20px 16px;
+  color: #fff;
+}
+
+.site-title { font-size: 24px; margin: 0; }
+.site-subtitle { margin: 5px 0 0 0; opacity: 0.9; }
+
+.snap {
+  height: 90vh;
+  scroll-snap-type: y proximity;
+  overflow-y: auto;
+  scroll-behavior: smooth;
+}
+
+.page {
+  height: 90vh;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 28px;
+  padding: 32px clamp(16px, 4vw, 64px);
+  scroll-snap-align: start;
+  position: relative;
+}
+
+/* الصفحة الرئيسية */
+.page1 {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 30px;
+  height: 88vh;
+  padding: 50px clamp(17px, 3vw, 64px);
+  position: relative;
+}
+
+.page-content1 {
+    background: rgba(102, 104, 170, 0.26); /* بنفسجي غامق مع شفافية */
+    backdrop-filter: blur(100px);/* ضبابية خلف النص */
+    padding: 30px 24px;
+    border-radius: 16px;
+    box-shadow: var(--shadow);
+
+    /* تموضع في الوسط */
+    position: absolute;
+    top: 20%;       /* قريب من الأعلى، اضبطي حسب رغبتك */
+    left: 50%;
+    transform: translateX(-50%);
+    text-align: center; /* توسيط النصوص داخله */
+}
+
+/* صندوق النص */
+ .page-content {
+	 background: var(--card); 
+	 backdrop-filter: blur(10px); 
+	 padding: 30px 24px; 
+	 border-radius: 16px; 
+	 box-shadow: var(--shadow);
+	 }
+
+
+.headline { margin: 0 0 10px 0; font-size: 32px; }
+.message { margin: 0; font-size: 18px; color: #9981db9a var(--muted); }
+
+/* صناديق الأسماء */
+.name-boxes {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr); /* 5 أعمدة متساوية */
+    gap: 14px;
+    justify-content: center; /* لتوسيط الحاوية أفقيًا */
+    margin-top: 50px; /* مسافة من الأعلى، اضبطي حسب الحاجة */
+    background-color: #7871d42f; /* لون بنفسجي غامق للخلفية */
+    padding: 20px;
+    border-radius: 16px;
+}
+
+.name-box {
+    background-color: #5a59a169; /* لون بنفسجي فاتح للخانات */
+    border-radius: 10px;
+    padding: 10px 16px;
+    text-align: center;
+    font-weight: 900;
+    color: #fff; /* نص أبيض ليكون واضح */
+    box-shadow: 0 6px 16px rgba(0,0,0,0.06);
+    transition: transform 0.1s, box-shadow 0.2s;
+}
+
+.name-box:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.12);
+}
+
+
+.name-box {
+  background: rgba(103, 101, 131, 0.315);
+  border-radius: 30px;
+  padding: 16px 18px;
+  text-align: center;
+  font-weight: 100;
+  box-shadow: 0 6px 16px rgba(102, 100, 100, 0.247);
+  transition: transform 0.1s, box-shadow 0.2s;
+  /* أنيميشن للصناديق */
+@keyframes fadeInUp {
+  0% { opacity: 0; transform: translateY(20px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+/* صناديق تبدأ بدون أنيميشن */
+.name-box {
+  opacity: 0; /* مخفية في البداية */
+}
+
+/* كلاس يظهر الأنيميشن */
+.name-box.show {
+  animation: fadeInUp 0.9s ease forwards;
+}
+
+}
+
+.name-box:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 24px rgba(0,0,0,0.12);
+}
+
+/* الصور داخل الصفحات الأخرى */
+.image-frame {
+  width: 100%;
+  max-width: 520px;
+  border-radius: 16px;
+  overflow: hidden;
+}
+
+.image-frame img {
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+  border-radius: 12px;
+}
+
+/* Fixed top-right chips navigation */
+.chips {
+  position: fixed;
+  top: 30px;
+  right: clamp(16px, 4vw, 64px);
+  z-index: 100;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  background: transparent;
+  backdrop-filter: blur(30px) saturate(140%);
+  -webkit-backdrop-filter: blur(30px) saturate(140%);
+  padding: 12px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.164);
+  box-shadow: 0 8px 24px rgba(184, 181, 181, 0.062);
+}
+
+.chip {
+  appearance: none;
+  border: 1px solid rgba(167, 151, 151, 0.493);
+  background: transparent;
+  border-radius: 999px;
+  padding: 10px 18px;
+  font-size: 16px;
+  font-weight: 800;
+  color: hsl(0, 0%, 100%);
+  text-shadow: 0 1px 2px rgba(122, 119, 119, 0.397);
+  opacity: 0.98;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.chip:hover {
+  opacity: 1;
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.chip.active {
+  background: rgba(255, 255, 255, 0.445);
+  border-color: rgba(255, 255, 255, 0.712);
+  opacity: 1;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.397);
+}
+
